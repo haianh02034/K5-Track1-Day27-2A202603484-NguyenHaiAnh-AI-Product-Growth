@@ -4,5 +4,8 @@ Ghi việc nào AI làm, việc nào bạn làm, và bạn kiểm lại thế n�
 
 | Việc | AI hay bạn? | Kiểm lại thế nào |
 |---|---|---|
-| <!-- TODO: ví dụ "Phân tầng 8 chỉ số" --> | <!-- TODO: ví dụ "AI soi, tôi quyết" --> | <!-- TODO: ví dụ "AI đòi thêm NPS; từ chối vì không viết được cột predicts" --> |
-| | | |
+| Chốt mô hình B2B và rà soát bảng đo được / chưa đo được (`1-model.md`) | Tôi viết nháp, AI phản biện | Đối chiếu trực tiếp với mô tả Bài B · Harbor Docs trong `docs/02-bon-de.md` (doanh nghiệp ký hợp đồng năm, không có trung gian chia doanh thu); giữ mục "giá trị tiết kiệm thời gian quy ra tiền" ở trạng thái chưa biết cách đo thay vì bịa công thức |
+| Chọn 8 chỉ số và viết thẻ đèn (`2-metrics.csv`) | Tôi chọn chỉ số, AI soi định nghĩa và `predicts` | AI gợi ý thêm chỉ số NPS và CSAT; từ chối vì không viết được chuỗi `predicts` chặt về doanh thu/hoàn vốn trong 90 ngày và làm bảng vượt quá 8 chỉ số |
+| Tính ngưỡng TỰ TÍNH từ Khối 1 (`3-thresholds.md`) | Tôi đặt công thức, AI hỗ trợ kiểm tra số học | Tự bấm máy tính lại toàn bộ 5 phép tính (`L3`, `O2`, `O3`, `G1`, `G2`): xác nhận lãi gộp 40 ghế = `40 × (120.000 − 30.000) = 3.600.000đ/tháng`, tổng CAC + triển khai = `47.000.000đ`, payback cơ sở = `13,06 tháng`, và mức trần triển khai 12 tháng là `16,4 giờ` (chốt ≤ 16 giờ) |
+| Viết và red-team 5 luật xử lý + guardrail (`4-rules.md`) | Tôi viết 5 luật, AI red-team lỗ hổng false positive | AI chỉ ra Luật 1 có thể kích hoạt nhầm nếu chỉ gặp 1 khách IT chậm; điều chỉnh điều kiện thành `3 khách liên tiếp` và thêm Guardrail `O1 ≥ 50%` để tránh cắt xén triển khai làm hỏng tỷ lệ dùng ghế; từ chối gợi ý thêm luật giảm giá khi sales cycle kéo dài vì trái nguyên tắc B2B |
+| Tô màu dashboard theo Khối 2 và thiết kế cổng 90 ngày (`5-dashboard.md`) | Tôi tự tính từ Khối 2, AI rà soát tính nhất quán với ngưỡng đã commit | Tự tính trung vị L1 = `41 ngày` (P1–P5) và trung bình O1 = `44,2%` (P1–P6); giữ nguyên trạng thái `XÁM` cho 6 chỉ số không có số thực tế trong Khối 2 thay vì lấy số ước tính Khối 1 để tô màu; chạy `scripts/kiem_nop_bai.py` và `scripts/tom_tat.py` kiểm tra toàn bộ hình thức và thứ tự commit |
